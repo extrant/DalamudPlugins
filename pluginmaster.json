@@ -13,8 +13,8 @@
     "TestingDalamudApiLevel": 15,
     "IsHide": "False",
     "IsTestingExclusive": "False",
-    "DownloadCount": 0,
-    "LastUpdate": 1796740711,
+    "DownloadCount": 9,
+    "LastUpdate": 1796740700,
     "DownloadLinkInstall": "https://github.com/extrant/FFXIVNetworkPacketAnalysisTool/releases/latest/download/FFXIVNetworkPacketAnalysisTool.zip",
     "DownloadLinkUpdate": "https://github.com/extrant/FFXIVNetworkPacketAnalysisTool/releases/latest/download/FFXIVNetworkPacketAnalysisTool.zip",
     "IconUrl": "https://raw.githubusercontent.com/extrant/IMGSave/refs/heads/main/FFXivStorkLauncher/NPATool.png"
@@ -80,7 +80,7 @@
     "TestingDalamudApiLevel": 15,
     "IsHide": "False",
     "IsTestingExclusive": "False",
-    "DownloadCount": 10576,
+    "DownloadCount": 10689,
     "LastUpdate": 1796648543,
     "DownloadLinkInstall": "https://github.com/extrant/Posegraph/releases/latest/download/Posegraph.zip",
     "DownloadLinkUpdate": "https://github.com/extrant/Posegraph/releases/latest/download/Posegraph.zip"
