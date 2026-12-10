@@ -71,8 +71,8 @@
     "InternalName": "Posegraph",
     "Punchline": "从照片或插画识别姿势，一键摆到 GPose 角色身上 / Photo or illustration to Brio pose",
     "Description": "用本地 AI 后端（SAM 3D Body）识别照片或插画里的人物姿势，重定向到你的种族骨架后通过 Brio 应用到 GPose 角色。支持全部可玩种族（男女）、面部表情（测试）、图库、Brio 改动收进图库、多角色各绑一张图（拆分模式）、辅助视角补深度、复刻照片镜头、灯光工作台（53 套预设、照片同款、在游戏画面里拖灯、灯管 / 柔光箱等灯具、频闪闪电等动态、多人、自选颜色、遮罩片投影图案；不用识别也能单独用）、构图与截图、视频动作（逐帧识别视频，在游戏里播放、时间轴修正、录制，测试）、调整滑杆、在游戏里直接拖控制点编辑姿势（含手部吸附）、导出 .pose，中英文界面。需要 Brio 与 Posegraph 后端（用项目主页的一键安装脚本安装，自动按显卡选 NVIDIA / AMD / CPU 版）。",
-    "AssemblyVersion": "0.9.2.0",
-    "Changelog": "0.9.2：修正笔记本上后端开着却一直显示「后端离线」（后端每次现查显卡太慢，插件只等 2 秒），以及因此导致的「更新后端」误判失败、自动回滚。插件更新后到设置页再更新一次后端即可。\n0.9.2: fixed \"Backend offline\" on laptops while the backend was running (the status check was slow and the plugin gave up after 2 s), which also made backend updates roll back. After the plugin updates, update the backend again in Settings.",
+    "AssemblyVersion": "0.9.3.0",
+    "Changelog": "0.9.3：Posegraph 不再用 Ctrl+Z / Ctrl+Y（Brio 也用 Ctrl+Z 撤销，会把自由镜头一起撤掉），撤销重做都改成按钮；「在游戏里编辑」顶栏加撤销 / 重做 / 放弃修改，新增「颈」控制点。\n0.9.3: Posegraph no longer uses Ctrl+Z / Ctrl+Y (Brio uses Ctrl+Z too and would undo your free camera); undo / redo are buttons now. \"Edit in game\" gets Undo / Redo / Discard in its top row and a new Neck control point.",
     "RepoUrl": "https://github.com/extrant/Posegraph",
     "IconUrl": "https://raw.githubusercontent.com/extrant/Posegraph/main/Posegraph/images/icon.png",
     "ApplicableVersion": "any",
@@ -81,7 +81,7 @@
     "IsHide": "False",
     "IsTestingExclusive": "False",
     "DownloadCount": 11401,
-    "LastUpdate": 1796873641,
+    "LastUpdate": 1796892779,
     "DownloadLinkInstall": "https://github.com/extrant/Posegraph/releases/latest/download/Posegraph.zip",
     "DownloadLinkUpdate": "https://github.com/extrant/Posegraph/releases/latest/download/Posegraph.zip"
   }
