@@ -18,6 +18,11 @@ import sys
 import urllib.request
 from datetime import datetime
 
+# 插件换过发布仓库时，旧仓库里累计的下载量（已不再增长）作为固定基数加上去。
+LEGACY_DOWNLOADS = {
+    "Umbra": 118,   # extrant/umbra-perf，2026-12-16 改为在 fork 库 extrant/umbra 发布
+}
+
 RELEASE_LINK = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/releases/(?:latest/download|download/[^/]+)/([^/?#]+)$")
 
 
@@ -101,6 +106,7 @@ def main() -> int:
             print(f"{name}: 跳过（{'不是 GitHub Release 链接' if not m else 'Release 里找不到这个文件'}）")
         else:
             count, updated = stats
+            count += LEGACY_DOWNLOADS.get(name, 0)
             print(f"{name}: DownloadCount {plugin.get('DownloadCount')} -> {count}, LastUpdate {plugin.get('LastUpdate')} -> {updated}")
             new = set_number(block, "DownloadCount", count)
             if updated:
