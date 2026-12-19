@@ -59,7 +59,7 @@
     "TestingDalamudApiLevel": 15,
     "IsHide": "False",
     "IsTestingExclusive": "False",
-    "DownloadCount": 332,
+    "DownloadCount": 374,
     "LastUpdate": 1797527325,
     "DownloadLinkInstall": "https://github.com/extrant/CleanWindow/releases/latest/download/CleanWindow.zip",
     "DownloadLinkUpdate": "https://github.com/extrant/CleanWindow/releases/latest/download/CleanWindow.zip",
@@ -80,8 +80,8 @@
     "TestingDalamudApiLevel": 15,
     "IsHide": "False",
     "IsTestingExclusive": "False",
-    "DownloadCount": 15162,
-    "LastUpdate": 1797693078,
+    "DownloadCount": 15647,
+    "LastUpdate": 1797693069,
     "DownloadLinkInstall": "https://github.com/extrant/Posegraph/releases/latest/download/Posegraph.zip",
     "DownloadLinkUpdate": "https://github.com/extrant/Posegraph/releases/latest/download/Posegraph.zip"
   },
@@ -107,7 +107,7 @@
         "TestingDalamudApiLevel": 15,
         "IsHide": "False",
         "IsTestingExclusive": "False",
-        "DownloadCount": 426,
+        "DownloadCount": 450,
         "LastUpdate": 1797427419,
         "DownloadLinkInstall": "https://github.com/extrant/umbra/releases/latest/download/latest.zip",
         "DownloadLinkUpdate": "https://github.com/extrant/umbra/releases/latest/download/latest.zip"
