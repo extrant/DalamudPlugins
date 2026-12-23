@@ -1,4 +1,5 @@
 # 定时把 pluginmaster.json 里 GitHub Release 发布的插件的 DownloadCount / LastUpdate 换成真实数据。
+# 同时检查 Umbra：浅唱（QianChangUwU/umbra）发了新版本就同步版本号和更新日志。
 # 见 .github/scripts/update_download_counts.py；raw.githubusercontent.com 链接的插件 GitHub 不统计下载，保持原样。
 name: Update download counts
 
@@ -34,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pluginmaster.json
-          git commit -m "Update download counts"
+          git commit -m "Update download counts and synced versions"
           # 跑的期间有人推了新提交：先变基再推（只改两个数字，一般不会冲突）
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

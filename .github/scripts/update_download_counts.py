@@ -4,7 +4,8 @@
   .../releases/download/<标签>/<文件>）：把这个仓库所有 Release 里同名文件的 download_count 加起来
   （Dalamud 每次安装、更新都会下载一次，所以是安装 + 更新的总次数）；LastUpdate 换成最新一个带这个文件的 Release 的发布时间。
 - raw.githubusercontent.com 之类的原始文件链接 GitHub 不统计下载，这类插件保持原样。
-- 只按文本替换这两个数字，不重新排版整个文件（其他插件、缩进、换行都不动）；写之前校验 JSON。
+- MIRRORED 里的插件由别人的仓库发布：对方最新 Release 的版本号更高时，跟着改 AssemblyVersion、API 等级和 Changelog。
+- 只按文本替换这几个字段，不重新排版整个文件（其他插件、缩进、换行都不动）；写之前校验 JSON。
 
 用法：python update_download_counts.py [pluginmaster.json] [--dry-run]
 环境变量 GITHUB_TOKEN（可选）：带上可以避开匿名访问每小时 60 次的限制。
@@ -21,6 +22,11 @@ from datetime import datetime
 # 插件换过发布仓库时，旧仓库里累计的下载量（已不再增长）作为固定基数加上去。
 LEGACY_DOWNLOADS = {
     "Umbra": 118,   # extrant/umbra-perf，2026-12-16 改为在 fork 库 extrant/umbra 发布
+}
+
+# 直接用别人仓库发布的插件：InternalName -> 对方 Release 里插件清单（manifest）的文件名。
+MIRRORED = {
+    "Umbra": "Umbra.json",   # QianChangUwU/umbra
 }
 
 RELEASE_LINK = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/releases/(?:latest/download|download/[^/]+)/([^/?#]+)$")
@@ -87,6 +93,50 @@ def set_number(block: str, key: str, value: int) -> str:
     return pattern.sub(lambda m: m.group(1) + str(value), block, count=1)
 
 
+def set_string(block: str, key: str, value: str) -> str:
+    pattern = re.compile(r'("' + key + r'"\s*:\s*)"(?:[^"\\]|\\.)*"')
+    return pattern.sub(lambda m: m.group(1) + json.dumps(value, ensure_ascii=False), block, count=1)
+
+
+def parse_version(text: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in text.split("."))
+
+
+def release_changes(body: str) -> list[str]:
+    """Release 说明里 “Changes in this release” 一节的条目，去掉末尾的提交号。"""
+    section = re.search(r"^#+\s*Changes in this release\s*$(.*?)(?=^#|\Z)", body or "", re.S | re.M)
+    if not section:
+        return []
+    items = re.findall(r"^\s*[-*]\s+(.+?)\s*$", section.group(1), re.M)
+    return [re.sub(r"\s*\([0-9a-f]{7,40}\)$", "", x) for x in items]
+
+
+def sync_version(block: str, plugin: dict, owner: str, repo: str, manifest_name: str) -> str:
+    """对方最新 Release 的版本更高时，把版本号、API 等级、更新日志同步过来；读不到就保持原样，不影响其他插件。"""
+    name, current = plugin.get("InternalName"), plugin["AssemblyVersion"]
+    try:
+        rel = api(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
+        asset = next(a for a in rel["assets"] if a["name"] == manifest_name)
+        with urllib.request.urlopen(asset["browser_download_url"], timeout=30) as resp:
+            manifest = json.loads(resp.read().decode("utf-8-sig"))
+        if manifest["InternalName"] != name:
+            raise ValueError(f"清单的 InternalName 是 {manifest['InternalName']}")
+        version, api_level = manifest["AssemblyVersion"], int(manifest["DalamudApiLevel"])
+        newer = parse_version(version) > parse_version(current)
+    except (OSError, StopIteration, KeyError, ValueError) as e:
+        print(f"{name}: 版本同步跳过（{type(e).__name__}: {e}）")
+        return block
+    if not newer:
+        print(f"{name}: 版本 {current} 已是最新")
+        return block
+    print(f"{name}: 版本 {current} -> {version}")
+    changes = "\n".join(f"· {x}" for x in release_changes(rel.get("body")))
+    block = set_string(block, "AssemblyVersion", version)
+    block = set_number(block, "DalamudApiLevel", api_level)
+    block = set_number(block, "TestingDalamudApiLevel", api_level)
+    return set_string(block, "Changelog", f"{version}（同步自 {owner}/{repo}）" + (f"：\n{changes}" if changes else ""))
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
@@ -111,6 +161,8 @@ def main() -> int:
             new = set_number(block, "DownloadCount", count)
             if updated:
                 new = set_number(new, "LastUpdate", updated)
+            if name in MIRRORED:
+                new = sync_version(new, plugin, m.group(1), m.group(2), MIRRORED[name])
             changed |= new != block
             block = new
         out.append(raw[pos:start])

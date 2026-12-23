@@ -86,11 +86,11 @@
     "DownloadLinkUpdate": "https://github.com/extrant/Posegraph/releases/latest/download/Posegraph.zip"
   },
     {
-        "Author": "Una, QiongHHHZZZ, QianChangUwU, Siren",
-        "Name": "Umbra XIV 性能优化版",
+        "Author": "Una, QiongHHHZZZ, QianChangUwU",
+        "Name": "Umbra XIV",
         "InternalName": "Umbra",
-        "Punchline": "Umbra 性能优化版：CPU 和内存占用更低，部分动画和美观度可能缺失 / Umbra performance edition: lower CPU and memory use; some animations and visual polish may be missing",
-        "Description": "【性能优化版】这是 Umbra XIV（国服维护版）的性能优化分支，不是原版。\n\n优化内容：合并了 Una.Drawing 上游的样式缓存；鼠标离组件较远时，不再为每个组件单独开 ImGui 窗口；减少了每帧的内存分配。实测（海都，90 帧，人物静止）：插件总 CPU 约降 65%，内存分配约降 87%，垃圾回收次数减半。\n\n⚠ 注意：为了性能做了一些取舍，部分动画效果和界面美观度可能缺失或与原版不同。本插件与原版共用同一份配置，安装前请先卸载原版 Umbra，两者不能同时安装。\n\n原作者 Una；国服适配 QiongHHHZZZ、QianChangUwU；性能优化 Siren。",
+        "Punchline": "可定制的工具栏与 3D 世界标记（浅唱维护的国服版，建议优先从浅唱的插件库安装）/ Customizable toolbar and 3D world markers (CN build by QianChangUwU)",
+        "Description": "【浅唱维护的国服版】本条目安装和更新的都是浅唱（QianChangUwU）发布的 Umbra XIV，本库只做转发，不再单独提供性能优化版；之前的大部分性能优化已合并进浅唱的版本。\n\n★ 建议优先从浅唱的插件库安装，更新最及时：\nhttps://raw.githubusercontent.com/QianChangUwU/DalamudPlugins/main/pluginmaster.json\n\n高度可定制的工具栏与 3D 世界标记插件：把任务、采集点、临危受命等常用信息整合到统一的界面里。\n\n⚠ 两个库里是同一个插件，共用同一份配置，只装一个即可。\n\n项目地址与问题反馈：https://github.com/QianChangUwU/umbra\n原作者 Una；国服适配 QiongHHHZZZ、QianChangUwU。",
         "AssemblyVersion": "3.1.18.1805",
         "Changelog": "3.1.18.1805（同步 QianChangUwU/umbra 上游）：WebUI 功能默认关闭；修正 WebUI 窗口尺寸缩放方向。\n3.1.18.1805 (synced with upstream QianChangUwU/umbra): WebUI features are off by default; fixed the WebUI window resize direction.",
         "RepoUrl": "https://github.com/QianChangUwU/umbra",
@@ -99,8 +99,7 @@
             "ui",
             "marker",
             "markers",
-            "toolbar",
-            "performance"
+            "toolbar"
         ],
         "ApplicableVersion": "any",
         "DalamudApiLevel": 15,
