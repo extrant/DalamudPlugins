@@ -91,10 +91,10 @@
         "InternalName": "Umbra",
         "Punchline": "Umbra 性能优化版：CPU 和内存占用更低，部分动画和美观度可能缺失 / Umbra performance edition: lower CPU and memory use; some animations and visual polish may be missing",
         "Description": "【性能优化版】这是 Umbra XIV（国服维护版）的性能优化分支，不是原版。\n\n优化内容：合并了 Una.Drawing 上游的样式缓存；鼠标离组件较远时，不再为每个组件单独开 ImGui 窗口；减少了每帧的内存分配。实测（海都，90 帧，人物静止）：插件总 CPU 约降 65%，内存分配约降 87%，垃圾回收次数减半。\n\n⚠ 注意：为了性能做了一些取舍，部分动画效果和界面美观度可能缺失或与原版不同。本插件与原版共用同一份配置，安装前请先卸载原版 Umbra，两者不能同时安装。\n\n原作者 Una；国服适配 QiongHHHZZZ、QianChangUwU；性能优化 Siren。",
-        "AssemblyVersion": "3.1.18.1803",
-        "Changelog": "3.1.18.1803：修复新版 Dalamud 资源（字体文件改名）导致的启动崩溃；从字体集合中选用简体中文字面，汉字不再显示成日文字形。\n3.1.18.1803: Fixed a startup crash caused by renamed font files in the new Dalamud assets; Chinese text now uses the Simplified Chinese face of the font collection instead of the Japanese one.",
-        "RepoUrl": "https://github.com/extrant/umbra",
-        "IconUrl": "https://raw.githubusercontent.com/extrant/umbra/main/Umbra/images/logo.png",
+        "AssemblyVersion": "3.1.18.1805",
+        "Changelog": "3.1.18.1805（同步 QianChangUwU/umbra 上游）：WebUI 功能默认关闭；修正 WebUI 窗口尺寸缩放方向。\n3.1.18.1805 (synced with upstream QianChangUwU/umbra): WebUI features are off by default; fixed the WebUI window resize direction.",
+        "RepoUrl": "https://github.com/QianChangUwU/umbra",
+        "IconUrl": "https://raw.githubusercontent.com/QianChangUwU/umbra/main/Umbra/images/logo.png",
         "Tags": [
             "ui",
             "marker",
@@ -108,9 +108,9 @@
         "IsHide": "False",
         "IsTestingExclusive": "False",
         "DownloadCount": 588,
-        "LastUpdate": 1797427419,
-        "DownloadLinkInstall": "https://github.com/extrant/umbra/releases/latest/download/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/extrant/umbra/releases/latest/download/latest.zip"
+        "LastUpdate": 1797577524,
+        "DownloadLinkInstall": "https://github.com/QianChangUwU/umbra/releases/latest/download/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/QianChangUwU/umbra/releases/latest/download/latest.zip"
     },
   {
     "Author": "Siren",
