@@ -136,5 +136,31 @@
     "LastUpdate": 1798054312,
     "DownloadLinkInstall": "https://github.com/extrant/SirenBox/releases/latest/download/SirenBox.zip",
     "DownloadLinkUpdate": "https://github.com/extrant/SirenBox/releases/latest/download/SirenBox.zip"
+  },
+  {
+    "Author": "Siren",
+    "Name": "Daytrip",
+    "InternalName": "Daytrip",
+    "Punchline": "艾欧泽亚一日游：不登录、不耗点卡，在标题界面直接取景拍照 / Offline GPose from the title screen",
+    "Description": "停在标题界面，不登录、不耗点卡，直接走进游戏世界取景，再打开游戏自己的 GPose，全程断网。909 张地图（城市、野外、迷宫、副本、房屋）；换时间、天气、季节活动布置和副本场地；存取景点；小地图双击传送、穿墙；带宠物。拍自己和朋友用 Brio 增加实体，再套 Glamourer 设计或 MCDF。\n\n实验插件，可能会崩。用过之后，这一次启动不能再正常登录，想上线请先重开游戏。以前用过 OfflineGPose 的请先停用旧的，设置会自动搬过来。",
+    "AssemblyVersion": "0.2.0.0",
+    "Changelog": "0.2.0：第一个公开版本。\n0.2.0: first public release.",
+    "Tags": [
+      "gpose",
+      "photo",
+      "offline",
+      "拍照"
+    ],
+    "RepoUrl": "https://github.com/extrant/Daytrip",
+    "IconUrl": "https://raw.githubusercontent.com/extrant/Daytrip/main/Daytrip/images/icon.png",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "TestingDalamudApiLevel": 15,
+    "IsHide": "False",
+    "IsTestingExclusive": "False",
+    "DownloadCount": 0,
+    "LastUpdate": 1798125713,
+    "DownloadLinkInstall": "https://github.com/extrant/Daytrip/releases/latest/download/Daytrip.zip",
+    "DownloadLinkUpdate": "https://github.com/extrant/Daytrip/releases/latest/download/Daytrip.zip"
   }
 ]
