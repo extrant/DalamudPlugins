@@ -141,10 +141,10 @@
     "Author": "Siren",
     "Name": "Daytrip",
     "InternalName": "Daytrip",
-    "Punchline": "艾欧泽亚一日游：不登录、不耗点卡，在标题界面直接取景拍照 / Offline GPose from the title screen",
-    "Description": "停在标题界面，不登录、不耗点卡，直接走进游戏世界取景，再打开游戏自己的 GPose，全程断网。909 张地图（城市、野外、迷宫、副本、房屋）；换时间、天气、季节活动布置和副本场地；存取景点；小地图双击传送、穿墙；带宠物。拍自己和朋友用 Brio 增加实体，再套 Glamourer 设计或 MCDF。\n\n实验插件，可能会崩。用过之后，这一次启动不能再正常登录，想上线请先重开游戏。以前用过 OfflineGPose 的请先停用旧的，设置会自动搬过来。",
+    "Punchline": "艾欧泽亚一日游：无需登录，从标题界面直接离线取景拍照 / Offline GPose from the title screen",
+    "Description": "停在标题界面，无需登录即可直接进入游戏世界自由取景并调用原版 GPose，全程保持断网。\n\n支持 909 张地图（主城、野外、迷宫、副本与房屋），可自由切换时间、天气、季节活动布景与副本场地；提供机位保存、小地图双击传送、穿墙移动及宠物召唤互动。拍摄自己或亲友时，可在 GPose 内使用 Brio 生成角色并套用 Glamourer 预设或 MCDF 文件。\n\n注意：本插件处于实验阶段，运行期间可能发生崩溃。使用后本次启动无法正常登录，如需上线游玩请先重启游戏。原 OfflineGPose 用户请先停用旧版，原有设置会自动迁移。",
     "AssemblyVersion": "0.2.0.0",
-    "Changelog": "0.2.0：第一个公开版本。\n0.2.0: first public release.",
+    "Changelog": "0.2.0：首个公开版本。\n0.2.0: First public release.",
     "Tags": [
       "gpose",
       "photo",
