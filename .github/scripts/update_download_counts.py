@@ -5,9 +5,12 @@
   （Dalamud 每次安装、更新都会下载一次，所以是安装 + 更新的总次数）；LastUpdate 换成最新一个带这个文件的 Release 的发布时间。
 - raw.githubusercontent.com 之类的原始文件链接 GitHub 不统计下载，这类插件保持原样。
 - MIRRORED 里的插件由别人的仓库发布：对方最新 Release 的版本号更高时，跟着改 AssemblyVersion、API 等级和 Changelog。
+- FOLLOWED 里的插件有自己的库链，新版本由对方自动发布：对方版本更高时，把版本号、API 等级和带版本号的下载地址一起换掉。
+  下载地址和版本号总是同一版，不会出现“下载到的版本和库链写的对不上”而装不上。
 - 只按文本替换这几个字段，不重新排版整个文件（其他插件、缩进、换行都不动）；写之前校验 JSON。
 
-用法：python update_download_counts.py [pluginmaster.json] [--dry-run]
+用法：python update_download_counts.py [pluginmaster.json] [--dry-run] [--follow-only]
+--follow-only：只看 FOLLOWED 有没有新版本，不更新下载量（每小时跑一次，没有新版本就不产生提交）。
 环境变量 GITHUB_TOKEN（可选）：带上可以避开匿名访问每小时 60 次的限制。
 """
 from __future__ import annotations
@@ -27,6 +30,11 @@ LEGACY_DOWNLOADS = {
 # 直接用别人仓库发布的插件：InternalName -> 对方 Release 里插件清单（manifest）的文件名。
 MIRRORED = {
     "Umbra": "Umbra.json",   # QianChangUwU/umbra
+}
+
+# 有自己库链、自动发版的插件：InternalName -> 对方的库链。
+FOLLOWED = {
+    "GrabbySlappy": "https://raw.githubusercontent.com/extrant/SlappyGrabby/cn/repo.json",
 }
 
 RELEASE_LINK = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/releases/(?:latest/download|download/[^/]+)/([^/?#]+)$")
@@ -137,9 +145,39 @@ def sync_version(block: str, plugin: dict, owner: str, repo: str, manifest_name:
     return set_string(block, "Changelog", f"{version}（同步自 {owner}/{repo}）" + (f"：\n{changes}" if changes else ""))
 
 
+def follow_repo(block: str, plugin: dict, url: str) -> str:
+    """对方库链里的版本更高时，版本号、API 等级、下载地址一起换；读不到或看着不对就保持原样，不影响其他插件。"""
+    name, current = plugin.get("InternalName"), plugin["AssemblyVersion"]
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "pluginmaster-download-counts"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            theirs = next(p for p in json.loads(resp.read().decode("utf-8-sig")) if p["InternalName"] == name)
+        version, api_level, link = theirs["AssemblyVersion"], int(theirs["DalamudApiLevel"]), theirs["DownloadLinkInstall"]
+        ours, their = RELEASE_LINK.match(plugin["DownloadLinkInstall"]), RELEASE_LINK.match(link)
+        if not ours or not their or ours.groups() != their.groups() or f"/v{version}/" not in link:
+            raise ValueError(f"下载地址不对：{link}")
+        newer = parse_version(version) > parse_version(current)
+    except (OSError, StopIteration, KeyError, TypeError, ValueError) as e:
+        print(f"{name}: 版本同步跳过（{type(e).__name__}: {e}）")
+        return block
+    if not newer:
+        print(f"{name}: 版本 {current} 已是最新")
+        return block
+    print(f"{name}: 版本 {current} -> {version}")
+    block = set_string(block, "AssemblyVersion", version)
+    block = set_number(block, "DalamudApiLevel", api_level)
+    block = set_number(block, "TestingDalamudApiLevel", api_level)
+    block = set_number(block, "LastUpdate", int(theirs.get("LastUpdate") or plugin.get("LastUpdate") or 0))
+    block = set_string(block, "DownloadLinkInstall", link)
+    block = set_string(block, "DownloadLinkUpdate", link)
+    upstream = ".".join(version.split(".")[:3])
+    return set_string(block, "Changelog", theirs.get("Changelog") or f"{version}：跟随上游 {upstream} 的国服汉化版。")
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
+    follow_only = "--follow-only" in sys.argv
     path = args[0] if args else "pluginmaster.json"
     raw = open(path, encoding="utf-8", newline="").read()
     plugins = json.loads(raw)
@@ -149,6 +187,15 @@ def main() -> int:
     out, pos, changed = [], 0, False
     for (start, end), plugin in zip(spans, plugins):
         block = raw[start:end]
+        if plugin.get("InternalName") in FOLLOWED:
+            new = follow_repo(block, plugin, FOLLOWED[plugin["InternalName"]])
+            changed |= new != block
+            block = new
+        if follow_only:
+            out.append(raw[pos:start])
+            out.append(block)
+            pos = end
+            continue
         m = RELEASE_LINK.match(plugin.get("DownloadLinkInstall") or "")
         stats = release_stats(*m.groups()) if m else None
         name = plugin.get("InternalName")
