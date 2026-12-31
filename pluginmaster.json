@@ -169,8 +169,8 @@
     "InternalName": "SirenCraft",
     "Punchline": "实时生产求解：每按一下重新算一步，告诉你下一步按什么。",
     "Description": "普通、练级、收藏品和高难配方都能用，换装备、换食药不用重新设置。\n· 开始制作后窗口贴在制作界面旁边，提示下一步、有几成把握、大概还要多久，热键栏上对应的技能会框出来\n· 装备跟不上、够不到最高档时，会自己改冲低一档\n· /sirencraft 打开设置，/sirencraft 演示 用模拟器看一局，/sirencraft 复盘 看上一局哪步是运气、哪步按错了\n· 其他插件可以通过 IPC 调用求解器\n\n默认只提示。自动按技能要自己打开，它违反游戏条款，有封号风险。",
-    "AssemblyVersion": "0.1.5.0",
-    "Changelog": "0.1.5：节奏、求稳时机、限时任务节奏和搜索层数可以自己调，每档写着实测效果；3 个限时计分任务默认更看重时间；设置窗口可以拖大小、有滚动条。",
+    "AssemblyVersion": "0.1.6.0",
+    "Changelog": "0.1.6：求解快约一倍；收藏品选“做完就行”时至少做到最低档，不再白做；90 级以下的普通配方按 18% 高品质概率求解，装备一般时更不容易亏。",
     "Tags": [
       "crafting",
       "solver",
@@ -185,7 +185,7 @@
     "IsHide": "False",
     "IsTestingExclusive": "False",
     "DownloadCount": 412,
-    "LastUpdate": 1798657386,
+    "LastUpdate": 1798701122,
     "DownloadLinkInstall": "https://github.com/extrant/SirenCraft/releases/latest/download/SirenCraft.zip",
     "DownloadLinkUpdate": "https://github.com/extrant/SirenCraft/releases/latest/download/SirenCraft.zip"
   }
