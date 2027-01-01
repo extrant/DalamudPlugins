@@ -195,8 +195,8 @@
     "InternalName": "GrabbySlappy",
     "Punchline": "用自己的双手抓握、拍打、牵手、给角色系上牵绳，并与配对玩家同步（18+）",
     "Description": "仅限 18 岁以上。国服汉化版，原作者 CandyApple。\n\n按住抓握键（Alt）点击角色的身体：快速点一下是拍打，按住则是抓握和拉扯——你的角色会真的伸出手，松开后还会晃动回弹。\n\n- 双侧抓握（Ctrl）：同时抓住两侧臀瓣或胸部。\n- 手部锁定（L）：松开鼠标后，双手仍然抓着不放。\n- 双手镜像（.）：双侧抓握时一侧向上、另一侧向下。\n- 牵着别人的手走开，对方会跟着你走，NPC 也可以。\n- 牵绳（/slappy leash）：牵绳、锁链、伸缩绳、手铐等，可用于 NPC、自己的宠物，或接受请求的配对玩家。\n- 小游戏和 RP 道具：牌桌、棋类、台球、卡丁车，以及酒水、烟花、泳池等。\n\n同步：用同步码与好友配对，就能看到彼此的抓握和牵绳。牵手时两人会真的一起走，由最后移动的一方带路。牵手或系牵绳之前会先询问对方，除非对方选择了始终允许。\n\n音效另行下载：/slappy packs\n设置：/slappy",
-    "AssemblyVersion": "0.2.56.1",
-    "Changelog": "0.2.56.1：跟随上游 0.2.56 的国服汉化版。",
+    "AssemblyVersion": "0.2.93.0",
+    "Changelog": "0.2.93.0：跟随上游 0.2.93 的国服汉化版。",
     "Tags": [
       "physics",
       "jiggle",
@@ -219,8 +219,8 @@
     "IsHide": "False",
     "IsTestingExclusive": "False",
     "DownloadCount": 539,
-    "LastUpdate": 1798721857,
-    "DownloadLinkInstall": "https://github.com/extrant/SlappyGrabby/releases/download/v0.2.56.1/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/extrant/SlappyGrabby/releases/download/v0.2.56.1/latest.zip"
+    "LastUpdate": 1798838728,
+    "DownloadLinkInstall": "https://github.com/extrant/SlappyGrabby/releases/download/v0.2.93.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/extrant/SlappyGrabby/releases/download/v0.2.93.0/latest.zip"
   }
 ]
